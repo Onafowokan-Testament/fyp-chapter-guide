@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finish Chapter 3–5 in Under 2 Days</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0c10;
+    --surface: #13151c;
+    --border: #1f2230;
+    --accent: #c8f135;
+    --accent2: #5b7fff;
+    --text: #e8eaf0;
+    --muted: #7a7f96;
+    --card: #161823;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 72px 24px 56px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200,241,53,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(200,241,53,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(200,241,53,0.25);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 7vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .author-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #000;
+    flex-shrink: 0;
+  }
+
+  /* BODY */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* INTRO CALLOUT */
+  .callout {
+    margin: 48px 0 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px 28px;
+    font-size: 0.95rem;
+  }
+
+  .callout strong { color: var(--accent); font-weight: 500; }
+
+  /* STEP CARDS */
+  .steps { margin-top: 48px; display: flex; flex-direction: column; gap: 20px; }
+
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .step:hover { border-color: rgba(200,241,53,0.25); }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .step p, .step li {
+    font-size: 0.92rem;
+    color: #b0b5cc;
+    line-height: 1.7;
+  }
+
+  .step ul { padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+
+  /* NOTE BOX */
+  .note {
+    margin-top: 16px;
+    background: rgba(91,127,255,0.08);
+    border: 1px solid rgba(91,127,255,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.88rem;
+    color: #9aabf7;
+  }
+
+  .note strong { color: var(--accent2); }
+
+  /* PROMPT BLOCK */
+  .prompt-block {
+    margin-top: 14px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid #2a2e3d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    color: #c5d0a8;
+    white-space: pre-wrap;
+    line-height: 1.65;
+  }
+
+  .prompt-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* CHAPTER TABLE */
+  .chapter-grid {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .chapter-item {
+    background: rgba(200,241,53,0.04);
+    border: 1px solid rgba(200,241,53,0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ch-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .ch-desc { font-size: 0.88rem; color: #b0b5cc; }
+
+  /* CLOSING */
+  .closing {
+    margin-top: 48px;
+    background: linear-gradient(135deg, rgba(200,241,53,0.07), rgba(91,127,255,0.07));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+  }
+
+  .closing p { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+  .closing .emoji { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+  .closing h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--text);
+  }
+
+  /* DIVIDER */
+  .divider {
+    margin: 40px 0;
+    border: none;
+    height: 1px;
+    background: var(--border);
+  }
+
+  @media (max-width: 480px) {
+    .step { padding: 22px 18px; }
+    .callout { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tag">FYP Survival Guide</div>
+  <h1>Finish <span>Chapter 3–5</span><br>in Under 2 Days</h1>
+  <p>A no-fluff guide to using AI agents to knock out your implementation chapters — fast.</p>
+  <div class="author-row">
+    <div class="author-dot">T</div>
+    <span>By <strong style="color:var(--text)">Testament</strong> · Your AI Big Bro</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="callout">
+    <strong>Real talk:</strong> Chapters 3–5 are mostly explaining what you already built. You're not starting from scratch — you're translating your code into English. The ball is already in your court. Let's move.
+  </div>
+
+  <div class="steps">
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-num">Step 01</div>
+      <h3>Get an Agentic Code Editor</h3>
+      <p>Download an AI-powered IDE that can read your entire codebase. Good options include Cursor, Windsurf, and others — but the recommendation here is <strong style="color:var(--text)">GitHub Copilot</strong>, since Covenant University students get Copilot Pro free with GitHub Student.</p>
+      <p style="margin-top:8px">Check YouTube to set it up — it takes about 10 minutes.</p>
+      <div class="note">
+        <strong>Token wisdom:</strong> Not every task needs Claude Opus. Use the right model for the right job. Gemini 2.0, GPT-4o, even lighter models handle explanation tasks just fine. Save the heavy models for complex reasoning.
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-num">Step 02</div>
+      <h3>Open Your Project in the IDE</h3>
+      <p>Import or open your project folder in the editor you just downloaded. Then open the chat/agent panel.</p>
+      <p style="margin-top:8px">If you haven't implemented your project yet — that's a different conversation. Send a DM.</p>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-num">Step 03</div>
+      <h3>First Prompt: Make It Read Your Code</h3>
+      <p>Before asking it to write anything, orient the agent:</p>
+      <div class="prompt-label">Send this first</div>
+      <div class="prompt-block">"I want you to go through my whole codebase and make sure you understand it well before we do anything else."</div>
+      <p style="margin-top:12px">Let it index. This is the foundation for everything that follows.</p>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <div class="step-num">Step 04</div>
+      <h3>Know What Each Chapter Needs</h3>
+      <p>Get the official chapter structure from your department (Mr. Ebuka's format). Then match it here:</p>
+      <div class="chapter-grid" style="margin-top:16px">
+        <div class="chapter-item">
+          <div class="ch-label">CH 3</div>
+          <div class="ch-desc"><strong style="color:var(--text)">System Analysis & Design</strong> — context diagrams, use case diagrams, data flow, architecture decisions. This is where your diagrams live.</div>
+        </div>
+        <div class="chapter-item">
+          <div class="ch-label">CH 4</div>
+          <div class="ch-desc"><strong style="color:var(--text)">Implementation</strong> — actual code walkthrough, screenshots, key functions explained, tech stack justification.</div>
+        </div>
+        <div class="chapter-item">
+          <div class="ch-label">CH 5</div>
+          <div class="ch-desc"><strong style="color:var(--text)">Testing & Evaluation</strong> — test cases, results, performance, discussion of outcomes.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <div class="step-num">Step 05</div>
+      <h3>Send the Writing Prompt — One Chapter at a Time</h3>
+      <p>Do <strong style="color:var(--text)">not</strong> ask for all three chapters at once. Go chapter by chapter. Here's the prompt template:</p>
+      <div class="prompt-label">Your prompt (tweak as needed)</div>
+      <div class="prompt-block">Attached is my Chapter 1 and 2 [attach them]. I need you to write a detailed Chapter 3 for me using Chapters 1 and 2 and the codebase as references where needed.
+
+Please follow this exact structure: [paste structure from department format]
+
+Rules:
+- No em dashes
+- Write as humanly as possible
+- For any diagrams needed, save them in a /diagrams folder and insert a clear placeholder in the document
+- Use Claude Opus for this if possible</div>
+      <div class="note">
+        <strong>Pro tip:</strong> There's an MCP server you can use to push the output directly into a Word doc. A bit technical to explain here, but look into the Word/DOCX MCP if you want that workflow.
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+      <div class="step-num">Step 06</div>
+      <h3>Wait. Then Review.</h3>
+      <p>While it generates, use this time well:</p>
+      <ul>
+        <li>Skim through your code so you actually understand it</li>
+        <li>Watch a skit. You deserve it.</li>
+        <li>Pray it doesn't hallucinate 😭</li>
+      </ul>
+      <p style="margin-top:12px">When it's done — <strong style="color:var(--text)">read everything.</strong> Correct what's wrong. Add what's missing. You know your project better than the AI does.</p>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step">
+      <div class="step-num">Step 07</div>
+      <h3>Bridge to the Next Chapter</h3>
+      <p>Before moving to Chapter 4 or 5, re-orient the agent each time:</p>
+      <div class="prompt-label">Bridge prompt</div>
+      <div class="prompt-block">"Please go through the codebase again and read Chapter 3 [attach it] before we start Chapter 4."</div>
+      <p style="margin-top:12px">This keeps the output consistent and grounded in what was already written.</p>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <div class="closing">
+    <span class="emoji">🫡</span>
+    <h3>That's it. You're welcome.</h3>
+    <p>The rest is on you — edit, verify, make it yours. The AI does the scaffolding; you bring the judgment.</p>
+    <p style="margin-top:16px; color: #5b7fff; font-size:0.88rem">Thanks for filling the form. Go submit that FYP.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
